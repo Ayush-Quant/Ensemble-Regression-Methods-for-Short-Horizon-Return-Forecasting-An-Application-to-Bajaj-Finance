@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bajaj Finance Predictor | AlphaQuant</title>
+    <!-- Modern Google Fonts -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@500;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- Background Elements -->
+    <div class="bg-shape circle-1"></div>
+    <div class="bg-shape circle-2"></div>
+
+    <nav class="navbar">
+        <div class="logo">
+            <div class="logo-icon"></div>
+            <span>AlphaQuant</span>
+        </div>
+        <div class="nav-links">
+            <a href="#" class="active">Predictor</a>
+            <a href="#">Methodology</a>
+            <a href="#">Backtests</a>
+        </div>
+    </nav>
+
+    <main class="container">
+        <header class="header">
+            <div class="tag">BAJFINANCE.NS</div>
+            <h1>Next-Gen Returns <br><span class="gradient-text">Forecasting Engine</span></h1>
+            <p>Leverage our stacked regression ensemble to predict projected returns and price magnitudes for Bajaj
+                Finance over 1 or 2 month horizons.</p>
+        </header>
+
+        <section class="predictor-card">
+
+            <div class="input-section">
+                <h2>Configure Forecast</h2>
+                <p class="subtitle">Select your target date to generate predictive metrics.</p>
+
+                <div class="form-group">
+                    <label for="horizon">Select Target Date</label>
+                    <input type="date" id="horizon" class="date-picker">
+                </div>
+
+                <div class="form-group">
+                    <label>Current Market State (Live)</label>
+                    <div class="market-state">
+                        <div class="state-item">
+                            <span class="label">Last Close</span>
+                            <span class="value" id="val-close">₹ --</span>
+                        </div>
+                        <div class="state-item">
+                            <span class="label">Vol (20D)</span>
+                            <span class="value" id="val-volatility">--%</span>
+                        </div>
+                        <div class="state-item">
+                            <span class="label">Volume</span>
+                            <span class="value" id="val-volume">--</span>
+                        </div>
+                    </div>
+                </div>
+
+                <button id="predict-btn" class="primary-btn">
+                    <span>Generate Forecast</span>
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M5 12H19M19 12L12 5M19 12L12 19" stroke="currentColor" stroke-width="2"
+                            stroke-linecap="round" stroke-linejoin="round" />
+                    </svg>
+                </button>
+            </div>
+
+            <div class="divider"></div>
+
+            <div class="results-section">
+                <div id="loading" class="hidden">
+                    <div class="spinner"></div>
+                    <p>Executing ensemble models...</p>
+                </div>
+
+                <div id="results" class="hidden">
+                    <div class="result-header">
+                        <h2>Forecast Results</h2>
+                        <div class="confidence">
+                            <span class="indicator high"></span>
+                            High Confidence Range
+                        </div>
+                    </div>
+
+                    <div class="metrics-grid">
+                        <div class="metric-card highlight">
+                            <span class="label">Pred. Target Price</span>
+                            <h3 id="res-price">₹ 7,341.20</h3>
+                            <div class="trend positive">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
+                                    <path d="M7 17L17 7M17 7H7M17 7V17" stroke="currentColor" stroke-width="2"
+                                        stroke-linecap="round" stroke-linejoin="round" />
+                                </svg>
+                                <span>+4.49%</span>
+                            </div>
+                        </div>
+
+                        <div class="metric-card">
+                            <span class="label">Expected Return</span>
+                            <h3 id="res-return">+ 450 BP</h3>
+                        </div>
+
+                        <div class="metric-card">
+                            <span class="label">Strategy Signal</span>
+                            <h3 id="res-signal" class="signal text-positive">LONG</h3>
+                        </div>
+
+                        <div class="metric-card">
+                            <span class="label">Est. Horizon Risk (MAE)</span>
+                            <h3 id="res-risk">₹ 145.50</h3>
+                        </div>
+                    </div>
+
+                    <div class="disclaimer-alert">
+                        <div class="icon">⚠️</div>
+                        <div class="content">
+                            <h4>Genuine Strategy Limitations & Risks</h4>
+                            <ul>
+                                <li><strong>Model Drift:</strong> Severe macroeconomic shocks not present in our 2020+
+                                    training data will cause magnitude errors.</li>
+                                <li><strong>Paper vs Live:</strong> This forecast does not account for bid-ask spreads,
+                                    slippage, or high turnover transaction costs.</li>
+                                <li><strong>Volatility Expansion:</strong> Options assignment weeks heavily distort our
+                                    regression targets. Trade sizing should be reduced.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </section>
+    </main>
+
+    <!-- Removed static market_data.js -->
+    <script src="app.js"></script>
+</body>
+
+</html>
